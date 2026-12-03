@@ -1,3 +1,3 @@
-v17.20
+v17.21
 https://github.com/vatabdulla2-ctrl/bu7maid/raw/main/Zero.exe
-df0fe02b251b403e8a06e7d50dd4cde723139f11cd7524c4f4eeae26ab72c2ee
+8442ad0a7adc7ae410e18b6b78c527811d89fc4fb8b9e95f377d36ce40fe6f8c
