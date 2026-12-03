@@ -1,10 +1,10 @@
 @echo off
 :: ============================================================
-::   BU 7MAID ZERO v17.20  -  One-Click Max FPS / Low Delay
+::   BU 7MAID ZERO v17.21  -  One-Click Max FPS / Low Delay
 ::   Progress bar + auto GPU detect + auto restart + full RESTORE
 :: ============================================================
 setlocal EnableExtensions EnableDelayedExpansion
-title BU 7MAID ZERO v17.20
+title BU 7MAID ZERO v17.21
 color 0A
 set "HIDDEN="
 if /i "%~2"=="HIDDEN" set "HIDDEN=1"
@@ -67,7 +67,7 @@ cls
 for /f %%P in ('powershell -NoProfile -Command "(Get-Process).Count"') do set "PROC=%%P"
 echo.
 echo   +===================================================================+
-echo   ^|                  B U   7 M A I D    Z E R O    v17.20               ^|
+echo   ^|                  B U   7 M A I D    Z E R O    v17.21               ^|
 echo   ^|            more FPS  -  less delay  -  fewer processes            ^|
 echo   +===================================================================+
 echo     CPU  !CPUNAME!
@@ -159,7 +159,6 @@ if exist "%BK%\health.txt" (
         if /i "%%L"=="UNSTABLE" (set "SAFE=1") else if defined HIDDEN echo @@DO=%%L
     )
 )
-if "!SAFE!"=="1" set "SEC=ON"
 reg delete "HKLM\SOFTWARE\Policies\Microsoft\Windows\Windows Search" /v DisableWebSearch /f >nul 2>&1
 reg delete "HKLM\SOFTWARE\Policies\Microsoft\Windows\Windows Search" /v AllowCloudSearch /f >nul 2>&1
 reg delete "HKLM\SOFTWARE\Policies\Microsoft\Windows\Explorer" /v DisableSearchBoxSuggestions /f >nul 2>&1
@@ -398,6 +397,8 @@ if "%SEC%"=="ON" (
     reg add "HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\Attachments" /v SaveZoneInformation /t REG_DWORD /d 1 /f >nul 2>&1
     reg add "HKCU\Software\Microsoft\Windows\CurrentVersion\Policies\Associations" /v LowRiskFileTypes /t REG_SZ /d ".exe;.bat;.cmd;.msi;.zip;.lnk;.ps1;.reg;.vbs;.js" /f >nul 2>&1
     reg add "HKLM\SOFTWARE\Policies\Microsoft\Windows Defender\UX Configuration" /v Notification_Suppress /t REG_DWORD /d 1 /f >nul 2>&1
+    powershell -NoProfile -Command "if((Get-MpComputerStatus -EA SilentlyContinue).RealTimeProtectionEnabled){ exit 3 } else { exit 0 }" >nul 2>&1
+    if errorlevel 3 (if defined HIDDEN echo @@DO=Defender is still ON - Tamper Protection blocks it. Turn Tamper Protection OFF in Windows Security then run FULL BOOST again) else (if defined HIDDEN echo @@DO=Windows antivirus is OFF)
     reg add "HKLM\SOFTWARE\Policies\Microsoft\Windows Defender\Spynet" /v SpynetReporting /t REG_DWORD /d 0 /f >nul 2>&1
     reg add "HKLM\SOFTWARE\Policies\Microsoft\Windows Defender\Spynet" /v SubmitSamplesConsent /t REG_DWORD /d 2 /f >nul 2>&1
     powershell -NoProfile -Command "Set-MpPreference -PUAProtection 0 -CloudBlockLevel 0 -DisableBlockAtFirstSeen $true -DisableArchiveScanning $true -EnableNetworkProtection Disabled -EA SilentlyContinue" >nul 2>&1
@@ -580,7 +581,7 @@ if "%SEC%"=="OFF" (
 reg delete "HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Run" /v SecurityHealth /f >nul 2>&1
 taskkill /f /im SecurityHealthSystray.exe >nul 2>&1
 reg add "HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Multimedia\SystemProfile\Tasks\Games" /v "Latency Sensitive" /t REG_SZ /d True /f >nul 2>&1
-:: v17.20 extra tweaks - all reversible, none touch security
+:: v17.21 extra tweaks - all reversible, none touch security
 reg delete "HKCU\System\GameConfigStore" /v GameDVR_FSEBehaviorMode /f >nul 2>&1
 reg delete "HKCU\System\GameConfigStore" /v GameDVR_HonorUserFSEBehaviorMode /f >nul 2>&1
 reg delete "HKCU\System\GameConfigStore" /v GameDVR_DXGIHonorFSEWindowsCompatible /f >nul 2>&1
